@@ -1,2 +1,6 @@
-# Pista_2
-Si llegaste aqui ten maso menos el itinerario jsjsjs
+# Orquídea especial 🌸
+
+Una pequeña página web romántica hecha con HTML, CSS y JavaScript puro.
+
+## se que llegaste a aquí te quiero mucho male unu🫂🫂🤗
+

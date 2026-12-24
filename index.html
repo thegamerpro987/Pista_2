@@ -1,457 +1,396 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un día especial</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24172f">
+<title>Una flor para ti Malena</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--night:#24172f;--cream:#fffaf5;--ink:#60496a;--lav:#c9a8d7}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;background:var(--night);color:var(--cream)}button{font:inherit}
+.welcome{min-height:100svh;display:grid;place-items:center;padding:30px 18px;overflow:hidden;position:relative;text-align:center;background:radial-gradient(ellipse at 50% 43%,#69457d70,transparent 42%),linear-gradient(145deg,#1c1425,#34213f 58%,#21152d);transition:opacity .8s,transform .8s}
+.welcome:before,.welcome:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #e3c7ef18;border-radius:50%;pointer-events:none}.welcome:before{transform:scale(1.4)}.welcome:after{transform:scale(1.8)}
+.welcome-inner{position:relative;z-index:1;width:min(100%,560px)}.eyebrow{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:#d5b9e2;margin:0 0 12px}
+h1{font:italic 500 clamp(2.5rem,8vw,4.5rem)/1.05 'Playfair Display',serif;margin:0;color:#fff8ff}.intro{color:#cbb9d2;line-height:1.7;max-width:350px;margin:15px auto 0;font-size:.95rem}
+.orchid{width:min(82vw,370px);margin:4px auto -2px;filter:drop-shadow(0 18px 35px #09030f55);animation:float 4.8s ease-in-out infinite}.orchid svg{width:100%;height:auto;overflow:visible}
+.petal{transform-box:fill-box;transform-origin:center;animation:breathe 4.8s ease-in-out infinite}.petal:nth-child(2n){animation-delay:-.8s}.leaf{transform-box:fill-box;transform-origin:bottom center;animation:sway 5.5s ease-in-out infinite}
+.sparkle{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.sparkle:nth-of-type(2n){animation-delay:-1.2s}
+@keyframes float{50%{transform:translateY(-12px) rotate(1deg)}}@keyframes breathe{50%{transform:scale(1.035)}}@keyframes sway{50%{transform:rotate(3deg)}}@keyframes twinkle{50%{opacity:1;transform:scale(1.15)}}
+.water{border:1px solid #eedaf780;color:white;background:linear-gradient(135deg,#9669b5,#70478e);border-radius:999px;padding:14px 25px;cursor:pointer;box-shadow:0 10px 30px #09030f40;transition:.2s}.water:hover{transform:translateY(-3px)}.water span{margin-right:8px}.hint{color:#a994b3;font-size:.75rem;margin-top:13px}
+.drop{position:absolute;width:9px;height:13px;border-radius:80% 20% 65% 35%;background:#bceaff;opacity:0;pointer-events:none;animation:fall 1s ease-in forwards}@keyframes fall{20%{opacity:.9}100%{opacity:0;transform:translateY(170px) scale(.4) rotate(25deg)}}
+.welcome.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
+.gallery{display:none;min-height:100vh;padding:52px 20px 42px;background:radial-gradient(ellipse at 50% 0%,#be97cd26,transparent 36%),#f4edf4;color:var(--ink);opacity:0;transition:opacity .8s}.gallery.visible{display:block}.gallery.show{opacity:1}
+.shell{width:min(100%,1000px);margin:auto}.heading{text-align:center;margin:0 auto 27px}.kicker{color:#9a76a6;text-transform:uppercase;letter-spacing:.24em;font-size:.66rem;margin:0 0 10px}.heading h2{font:italic 500 clamp(2.1rem,6vw,3.6rem)/1.1 'Playfair Display',serif;color:#5e4268;margin:0}.subtitle{color:#987f9e;font-size:.9rem;margin:11px 0 0}
+.message{width:min(100%,790px);margin:0 auto 30px;padding:clamp(22px,4vw,38px);position:relative;text-align:center;background:#fffcf8f2;border:1px solid #dfcfe3;outline:1px solid #b492be52;outline-offset:5px;border-radius:5px 28px 5px 28px;box-shadow:0 16px 45px #4e325717}.message:before,.message:after{content:"✿";position:absolute;color:#b28abd;font-size:1.25rem}.message:before{top:12px;left:16px}.message:after{bottom:12px;right:16px}
+.ornament{color:#b28abd;letter-spacing:.45em;font-size:.9rem}.message h3{font:italic 500 clamp(1.5rem,4vw,2rem) 'Playfair Display',serif;color:#75557f;margin:10px 0 13px}.message-input{display:block;width:100%;max-width:650px;min-height:150px;margin:0 auto;padding:8px 12px;resize:vertical;border:0;border-bottom:1px solid #e8dceb;outline:none;background:transparent;color:#806e86;text-align:center;font:400 clamp(.95rem,2vw,1.08rem)/1.9 'Playfair Display',serif;white-space:pre-wrap}.message-input::placeholder{color:#b39eb9;opacity:1;font-style:italic}.message-input:focus{border-bottom-color:#b28abd}.message-note{margin:10px 0 0;color:#a58eaa;font-size:.7rem;letter-spacing:.04em}
+.photo-intro{text-align:center;margin:0 auto 17px}.photo-intro span{color:#a17eac;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}.photo-intro p{margin:7px 0 0;color:#9a879f;font:italic .95rem 'Playfair Display',serif}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,2vw,18px)}.photo{background:#fffdf9;padding:8px 8px 24px;box-shadow:0 5px 17px #4a32521f;border:1px solid #dccddecc;transform:rotate(var(--tilt,0deg));transition:transform .25s,box-shadow .25s;position:relative}.photo:hover{transform:translateY(-6px) rotate(0) scale(1.025);box-shadow:0 12px 25px #4a325230;z-index:2}.photo img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;background:linear-gradient(135deg,#e9ddec,#d7c4dd)}.photo figcaption{text-align:center;color:#9a829f;font:italic .8rem 'Playfair Display',serif;padding-top:8px}.photo.missing img{object-fit:contain;padding:18%;opacity:.55}.footer{text-align:center;color:#9b83a2;font:italic .95rem 'Playfair Display',serif;margin:30px 0 0}
+@media(max-width:620px){.gallery{padding:40px 15px 30px}.photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.photo{padding:6px 6px 19px}.photo figcaption{font-size:.7rem}.message{margin-bottom:27px}}
+@media(max-width:380px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* ===== VISOR DE FOTOGRAFÍAS AMPLIADAS ===== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 60px 20px;
+  background: rgba(20, 12, 27, 0.92);
+  backdrop-filter: blur(7px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    background:
-        radial-gradient(ellipse at 50% 100%, #254b37 0%, transparent 60%),
-        linear-gradient(180deg, #09140f, #101d16 60%, #17291d);
-    color: #f5f0df;
-    font-family: 'Montserrat', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 35px 15px;
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.13;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+.lightbox-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
 }
 
-.container {
-    width: 100%;
-    max-width: 850px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
+.lightbox-image {
+  display: block;
+  max-width: 92vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+
+  padding: 9px;
+  background: #fffdf9;
+  border: 1px solid #e6d7e9;
+  border-radius: 3px;
+
+  box-shadow: 0 24px 80px rgba(0,0,0,.5);
+
+  transform: scale(.92);
+  transition: transform .3s ease;
 }
 
-h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 7vw, 4rem);
-    font-weight: 400;
-    letter-spacing: 3px;
-    color: #e5dcb8;
-    margin-bottom: 12px;
+.lightbox.open .lightbox-image {
+  transform: scale(1);
 }
 
-.subtitle {
-    font-size: 0.85rem;
-    color: #b6c9b7;
-    letter-spacing: 2px;
-    line-height: 1.8;
+.lightbox-caption {
+  position: absolute;
+  bottom: 0;
+  color: #f5eaf8;
+  font: italic .95rem 'Playfair Display', serif;
+  text-align: center;
 }
 
-.garden {
-    width: 100%;
-    max-width: 700px;
-    min-height: 330px;
-    margin: 35px auto 15px;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    align-items: end;
-    justify-items: center;
-    gap: 10px;
-    padding: 20px 10px;
+.lightbox-back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.13);
+  color: white;
+
+  font-size: 1.8rem;
+  cursor: pointer;
+
+  transition: background .2s, transform .2s;
 }
 
-.flower {
-    position: relative;
-    font-size: clamp(1.8rem, 5vw, 3rem);
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.5s ease, filter 0.5s ease;
-    filter: grayscale(1) brightness(0.65);
-    opacity: 0.7;
-    animation: sway 3s ease-in-out infinite;
+.lightbox-back:hover {
+  background: rgba(255,255,255,.28);
+  transform: translateX(-3px);
 }
 
-.flower:nth-child(even) {
-    animation-delay: -1.5s;
+.photo {
+  cursor: zoom-in;
 }
 
-.flower:hover {
-    transform: scale(1.2);
-}
+@media(max-width:620px) {
+  .lightbox {
+    padding: 65px 12px 45px;
+  }
 
-.flower.bloom {
-    filter: grayscale(0) brightness(1.1);
-    opacity: 1;
-    transform: scale(1.15);
-}
+  .lightbox-image {
+    max-width: 95vw;
+    max-height: 76vh;
+  }
 
-.flower.final {
-    animation: bloom 1s ease forwards, sway 3s ease-in-out infinite 1s;
-}
-
-@keyframes sway {
-    0%, 100% { rotate: -5deg; }
-    50% { rotate: 5deg; }
-}
-
-@keyframes bloom {
-    0% { transform: scale(0.3); opacity: 0; }
-    70% { transform: scale(1.4); opacity: 1; }
-    100% { transform: scale(1.15); opacity: 1; }
-}
-
-.counter {
-    font-size: 0.8rem;
-    letter-spacing: 3px;
-    color: #c6d6bd;
-    margin-top: 10px;
-}
-
-.progress {
-    width: 180px;
-    height: 3px;
-    background: #ffffff20;
-    margin: 15px auto;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #d9c78d;
-    transition: width 0.4s ease;
-}
-
-.hint {
-    margin-top: 15px;
-    font-size: 0.75rem;
-    color: #8fa894;
-    letter-spacing: 1px;
-}
-
-/* MENSAJE CENTRAL */
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: #050b08cc;
-    backdrop-filter: blur(8px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 18px;
-    z-index: 10;
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.8s ease;
-}
-
-.overlay.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.card {
-    background:
-        radial-gradient(circle at top, #344c37, transparent 80%),
-        #17271c;
-    border: 1px solid #b8a87866;
-    border-radius: 5px;
-    width: 100%;
-    max-width: 570px;
-    max-height: 88vh;
-    overflow-y: auto;
-    padding: 35px 30px;
-    box-shadow: 0 0 60px #0009;
-    transform: translateY(25px) scale(0.96);
-    transition: 0.8s ease;
-}
-
-.overlay.show .card {
-    transform: translateY(0) scale(1);
-}
-
-.card h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.6rem;
-    font-weight: 500;
-    color: #e8d9a9;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.card .intro {
-    color: #b7c8b5;
-    font-size: 0.8rem;
-    margin-bottom: 25px;
-    letter-spacing: 1px;
-}
-
-.itinerary {
-    text-align: left;
-    list-style: none;
-}
-
-.itinerary li {
-    padding: 13px 0;
-    border-bottom: 1px solid #ffffff15;
-    color: #eee9d8;
-    font-size: 0.88rem;
-    line-height: 1.65;
-}
-
-.itinerary li:last-child {
-    border-bottom: none;
-}
-
-.itinerary strong {
-    color: #e6d6a4;
-    font-weight: 500;
-}
-
-.close {
-    margin-top: 22px;
-    border: 1px solid #b8a87888;
-    color: #e8d9a9;
-    background: transparent;
-    padding: 10px 25px;
-    font-family: inherit;
-    letter-spacing: 2px;
-    font-size: 0.7rem;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.close:hover {
-    background: #e8d9a9;
-    color: #17271c;
-}
-
-@media (max-width: 500px) {
-    .garden {
-        grid-template-columns: repeat(5, 1fr);
-        min-height: 290px;
-        gap: 12px 5px;
-    }
-
-    .card {
-        padding: 28px 20px;
-    }
-
-    .itinerary li {
-        font-size: 0.82rem;
-    }
+  .lightbox-back {
+    top: -52px;
+    right: 2px;
+  }
 }
 </style>
 </head>
-
 <body>
-
-<main class="container">
-
-    <h1>Un pequeño jardín</h1>
-
-    <p class="subtitle">
-        Hay momentos que merecen florecer.<br>
-        Solo hace falta un poquito de paciencia.
-    </p>
-
-    <div class="garden" id="garden"></div>
-
-    <p class="counter" id="counter">0 / 10</p>
-
-    <div class="progress">
-        <div class="progress-fill" id="progressFill"></div>
+<section class="welcome" id="welcome">
+  <div class="welcome-inner">
+    <p class="eyebrow">Algo bonito está por florecer</p>
+    <h1>Una flor para ti Malena</h1>
+    <p class="intro">A veces, las cosas más especiales solo necesitan un poquito de cariño para florecer.</p>
+    <div class="orchid" aria-label="Ilustración animada de una orquídea morada">
+      <svg viewBox="0 0 420 390" role="img">
+        <defs>
+          <linearGradient id="petalA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d8ff"/><stop offset=".48" stop-color="#bd8cdb"/><stop offset="1" stop-color="#774b9b"/></linearGradient>
+          <linearGradient id="petalB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9caff"/><stop offset="1" stop-color="#9360b9"/></linearGradient>
+          <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#66865d"/><stop offset="1" stop-color="#a5b879"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="#c7b0db" stroke-width="2" opacity=".7">
+          <path class="sparkle" d="M65 104v18m-9-9h18"/><path class="sparkle" d="M350 90v15m-7.5-7.5h15"/><path class="sparkle" d="M320 260v12m-6-6h12"/>
+          <circle class="sparkle" cx="92" cy="245" r="4"/><circle class="sparkle" cx="342" cy="180" r="3"/>
+        </g>
+        <path d="M211 350 Q210 265 220 190 Q224 130 256 92" fill="none" stroke="url(#stem)" stroke-width="7" stroke-linecap="round"/>
+        <path class="leaf" d="M214 290 Q140 238 106 278 Q142 329 214 290Z" fill="#76966d" stroke="#a9bb83" stroke-width="2"/>
+        <path class="leaf" d="M216 320 Q285 265 321 299 Q287 350 216 320Z" fill="#668b68" stroke="#a9bb83" stroke-width="2"/>
+        <g transform="translate(255 105)">
+          <path class="petal" d="M0 15 C-72 -10 -92 -74 -45 -88 C-8 -98 13 -42 7 5Z" fill="url(#petalA)" stroke="#e6cafa" stroke-width="2"/>
+          <path class="petal" d="M0 15 C-15 -67 22 -105 55 -75 C83 -49 40 -4 8 25Z" fill="url(#petalB)" stroke="#e6cafa" stroke-width="2"/>
+          <path class="petal" d="M0 17 C56 -37 112 -20 97 23 C84 58 35 43 7 29Z" fill="url(#petalA)" stroke="#e6cafa" stroke-width="2"/>
+          <path class="petal" d="M1 18 C60 57 46 113 8 103 C-25 94 -20 49 -8 26Z" fill="url(#petalB)" stroke="#e6cafa" stroke-width="2"/>
+          <path class="petal" d="M-5 17 C-65 69 -111 35 -88 0 C-68 -31 -27 -12 -5 4Z" fill="url(#petalA)" stroke="#e6cafa" stroke-width="2"/>
+          <path d="M-15 10 Q0 -4 16 13 Q17 39 -2 49 Q-23 39 -15 10Z" fill="#f4c7e8"/>
+          <path d="M-4 15 Q15 22 8 43 Q-2 57 -12 40Z" fill="#8e4f9e"/>
+          <circle cx="0" cy="16" r="7" fill="#f7df9b"/><circle cx="0" cy="16" r="3" fill="#9a5b9e"/>
+          <path d="M-4 47 Q-1 58 9 52" fill="none" stroke="#f8d7ed" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(192 185) scale(.64)">
+          <path class="petal" d="M0 15 C-72 -10 -92 -74 -45 -88 C-8 -98 13 -42 7 5Z" fill="url(#petalA)"/>
+          <path class="petal" d="M0 15 C-15 -67 22 -105 55 -75 C83 -49 40 -4 8 25Z" fill="url(#petalB)"/>
+          <path class="petal" d="M0 17 C56 -37 112 -20 97 23 C84 58 35 43 7 29Z" fill="url(#petalA)"/>
+          <path class="petal" d="M1 18 C60 57 46 113 8 103 C-25 94 -20 49 -8 26Z" fill="url(#petalB)"/>
+          <path class="petal" d="M-5 17 C-65 69 -111 35 -88 0 C-68 -31 -27 -12 -5 4Z" fill="url(#petalA)"/>
+          <path d="M-15 10 Q0 -4 16 13 Q17 39 -2 49 Q-23 39 -15 10Z" fill="#f4c7e8"/><circle cy="16" r="7" fill="#f7df9b"/>
+        </g>
+        <g transform="translate(293 207) scale(.52)">
+          <path class="petal" d="M0 15 C-72 -10 -92 -74 -45 -88 C-8 -98 13 -42 7 5Z" fill="url(#petalA)"/>
+          <path class="petal" d="M0 15 C-15 -67 22 -105 55 -75 C83 -49 40 -4 8 25Z" fill="url(#petalB)"/>
+          <path class="petal" d="M0 17 C56 -37 112 -20 97 23 C84 58 35 43 7 29Z" fill="url(#petalA)"/>
+          <path class="petal" d="M1 18 C60 57 46 113 8 103 C-25 94 -20 49 -8 26Z" fill="url(#petalB)"/>
+          <path class="petal" d="M-5 17 C-65 69 -111 35 -88 0 C-68 -31 -27 -12 -5 4Z" fill="url(#petalA)"/>
+          <path d="M-15 10 Q0 -4 16 13 Q17 39 -2 49 Q-23 39 -15 10Z" fill="#f4c7e8"/><circle cy="16" r="7" fill="#f7df9b"/>
+        </g>
+        <path d="M120 355 Q210 340 300 355" fill="none" stroke="#bda0c8" stroke-width="2" opacity=".5"/>
+      </svg>
     </div>
+    <button class="water" id="waterButton"><span>💧</span> Regar la orquídea</button>
+    <p class="hint">Un pequeño gesto para descubrir algo especial</p>
+  </div>
+</section>
+<!-- VISOR DE FOTOGRAFÍAS -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-content" role="dialog" aria-modal="true">
+    <button class="lightbox-back" id="lightboxBack" aria-label="Volver a los recuerdos" title="Volver">←</button>
+    <img class="lightbox-image" id="lightboxImage" alt="Fotografía ampliada">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+<main class="gallery" id="gallery">
+  <div class="shell">
+    <header class="heading">
+      <p class="kicker">✿ Un pedacito de nuestra historia ✿</p>
+      <h2>Para Malena alguien especial para mi</h2>
+      <p class="subtitle">Hay recuerdos que merecen quedarse.</p>
+    </header>
 
-    <p class="hint" id="hint">
-        TOCA LAS FLORES PARA HACERLAS FLORECER
-    </p>
+    <section class="message" aria-label="Mensaje especial">
+      <div class="ornament">✧　✿　✧</div>
+      <h3>Un espacio para tus palabras</h3>
+      <textarea class="message-input" id="visitorMessage"
+        aria-label="Escribe aquí tu Night Poetry o Poesia Diurna dependiendo la hora jsjs"
+        placeholder="Escribe aquí tu poetry...&#10;&#10;Máx 2 -> 4 el más especial hasta ahora"
+        maxlength="500" rows="5"></textarea>
+      <p class="message-note">Tu turno de hacer un night poetry #14 ♡</p>
+    </section>
 
+    <div class="photo-intro">
+      <span>13 momentos especiales... 13 dias , 13 poemas...</span>
+      <p>Pequeños instantes, grandes sentimientos ❤️.</p>
+    </div>
+    <section class="photos" id="photos" aria-label="Colección de fotografías"></section>
+    <p class="footer">Hecho con cariño, para ti Male. ♡ -Att. El escritor de carteles</p>
+  </div>
 </main>
 
-<!-- MENSAJE CENTRAL -->
-
-<div class="overlay" id="overlay">
-
-    <div class="card">
-
-        <h2>Itinerario</h2>
-
-        <p class="intro">
-            Un pequeño adelanto de lo que nos espera...
-        </p>
-
-        <ul class="itinerary">
-
-            <li>
-                <strong>Almuerzo juntos</strong><br>
-                Vengan con hambre que comida hay.
-            </li>
-
-            <li>
-                <strong>Presentaciones de cualquier cosa</strong><br>
-                (2 horas aprox)
-            </li>
-
-            <li>
-                <strong>Interludio</strong><br>
-                (sorpreza).
-            </li>
-
-            <li>
-                <strong>Karaoke time</strong><br>
-                (2 horas o menos aprox)
-            </li>
-
-            <li>
-                <strong>Juegos y misterios</strong><br>
-                (2 horas aprox o menos, aquí entra el trago).
-            </li>
-
-            <li>
-                <strong>Concurso de canción de feliz cumple</strong><br>
-                (alócate).
-            </li>
-
-            <li>
-                <strong>¿Piñata?</strong><br>
-                (yupi).
-            </li>
-
-            <li>
-                <strong>Palabras finales + abertura de regalos</strong><br>
-                (ya te podrías haber ido antes Ruth :v).
-            </li>
-
-        </ul>
-
-        <button class="close" onclick="closeLetter()">
-            CERRAR
-        </button>
-
-    </div>
-
-</div>
-
 <script>
+/* ========================= CONFIGURACIÓN =========================
+   1. Coloca tus imágenes directamente dentro de la carpeta "fotos".
+   2. Usa estos nombres: recuerdo-1.jpg, recuerdo-2.jpg ... recuerdo-13.jpg
+   3. Si una foto es PNG o WEBP, cambia su extensión aquí.
+   4. Personaliza el mensaje y la firma.
+================================================================== */
+const CONFIG = {
+  fotos: [
+    "fotos/recuerdo-1.jpeg",
+    "fotos/recuerdo-2.jpeg",
+    "fotos/recuerdo-3.jpeg",
+    "fotos/recuerdo-4.jpeg",
+    "fotos/recuerdo-5.jpeg",
+    "fotos/recuerdo-6.jpeg",
+    "fotos/recuerdo-7.jpeg",
+    "fotos/recuerdo-8.jpeg",
+    "fotos/recuerdo-9.jpeg",
+    "fotos/recuerdo-10.jpeg",
+    "fotos/recuerdo-11.jpeg",
+    "fotos/recuerdo-12.jpeg",
+    "fotos/recuerdo-13.jpeg"
+  ]
+};
 
-const garden = document.getElementById("garden");
-const counter = document.getElementById("counter");
-const progressFill = document.getElementById("progressFill");
-const hint = document.getElementById("hint");
-const overlay = document.getElementById("overlay");
+// El mensaje lo escribe quien visita la página. Se limita a 2 estrofas
+// con un máximo de 4 versos por estrofa (8 versos en total).
+const visitorMessage = document.getElementById("visitorMessage");
+visitorMessage.addEventListener("input", () => {
+  const lines = visitorMessage.value.split(/\r?\n/);
+  const stanzas = visitorMessage.value.trim()
+    ? visitorMessage.value.trim().split(/\n\s*\n/)
+    : [];
+  const tooManyLines = lines.filter(line => line.trim()).length > 8;
+  const tooManyStanzas = stanzas.length > 2;
+  const tooLongStanza = stanzas.some(stanza =>
+    stanza.split(/\r?\n/).filter(line => line.trim()).length > 4
+  );
 
-const maxClicks = 10;
-let clicks = 0;
+  if (tooManyLines || tooManyStanzas || tooLongStanza) {
+    visitorMessage.setCustomValidity("Máximo 2 estrofas de 4 versos cada una.");
+    visitorMessage.reportValidity();
+  } else {
+    visitorMessage.setCustomValidity("");
+  }
+});
 
-const flowerTypes = ["🌱", "🌿", "🌷", "🌸", "🌼", "🌻"];
+const photos = document.getElementById("photos");
+CONFIG.fotos.forEach((src, index) => {
+  const figure = document.createElement("figure");
+  figure.className = "photo";
+  figure.style.setProperty("--tilt", `${[-1.5,1.2,-.8,1.4,-1, .7][index % 6]}deg`);
 
-// Crear flores del jardín
-for (let i = 0; i < 30; i++) {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = `recuerdo- ${index + 1}`;
+  img.loading = "lazy";
+  img.onerror = () => {
+    figure.classList.add("missing");
+    img.alt = `Falta añadir ${src}`;
+    img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect width="200" height="220" fill="#e9ddec"/><text x="100" y="98" text-anchor="middle" font-size="38" fill="#a98bb3">♡</text><text x="100" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8d7396">Añade tu foto</text><text x="100" y="151" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#8d7396">recuerdo-${index+1}</text></svg>`
+    );
+  };
 
-    const flower = document.createElement("span");
+  const caption = document.createElement("figcaption");
+  caption.textContent = `Poetry ${index + 1}`;
+  figure.append(img, caption);
 
-    flower.className = "flower";
-    flower.textContent = flowerTypes[0];
+  // Permite seleccionar la fotografía con teclado
+  figure.tabIndex = 0;
+  figure.setAttribute("role", "button");
+  figure.setAttribute("aria-label", `Ampliar recuerdo ${index + 1}`);
 
-    flower.addEventListener("click", () => {
-        growGarden();
-    });
+  photos.appendChild(figure);
+});
+// ===== SISTEMA DE FOTOGRAFÍAS AMPLIADAS =====
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxBack = document.getElementById("lightboxBack");
+let lastSelectedPhoto = null;
 
-    garden.appendChild(flower);
+// ABRIR FOTOGRAFÍA
+function openPhoto(figure) {
+  // Evita abrir tarjetas sin fotografía
+  if (figure.classList.contains("missing")) return;
+  const image = figure.querySelector("img");
+  if (!image) return;
+  lastSelectedPhoto = figure;
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightboxCaption.textContent = figure.querySelector("figcaption")?.textContent || "";
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  // Evita que la página se desplace detrás del visor
+  document.body.style.overflow = "hidden";
+  lightboxBack.focus();
 }
 
-const flowers = document.querySelectorAll(".flower");
+// CERRAR FOTOGRAFÍA
+function closePhoto() {
+  if (!lightbox.classList.contains("open")) return;
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  lightboxImage.removeAttribute("src");
+  // Devuelve el foco a la fotografía seleccionada
+  if (lastSelectedPhoto) {lastSelectedPhoto.focus();}}
 
-function growGarden() {
+// ABRIR CON CLIC
+photos.addEventListener("click", (event) => {
+  const figure = event.target.closest(".photo");
+  if (figure) {openPhoto(figure);}
+});
 
-    if (clicks >= maxClicks) return;
+// ABRIR CON ENTER O ESPACIO
+photos.addEventListener("keydown", (event) => {
+  if ((event.key === "Enter" || event.key === " ") && event.target.classList.contains("photo")) {
+    event.preventDefault();openPhoto(event.target);}
+});
 
-    clicks++;
+// CERRAR CON LA FLECHA
+lightboxBack.addEventListener("click", closePhoto);
 
-    counter.textContent = clicks + " / " + maxClicks;
+// CERRAR AL HACER CLIC EN EL FONDO OSCURO
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) {closePhoto();}
+});
+// CERRAR CON ESC
+document.addEventListener("keydown", (event) => {if (event.key === "Escape") {closePhoto();}
+});
 
-    progressFill.style.width = (clicks * 10) + "%";
-
-    // Las flores van creciendo progresivamente
-    const amount = Math.ceil((clicks / maxClicks) * flowers.length);
-
-    flowers.forEach((flower, index) => {
-
-        if (index < amount) {
-            flower.classList.add("bloom");
-
-            if (clicks >= 3) {
-                flower.textContent = flowerTypes[2];
-            }
-
-            if (clicks >= 6) {
-                flower.textContent = flowerTypes[3 + (index % 3)];
-            }
-        }
-
-    });
-
-    if (clicks === maxClicks) {
-        finishGarden();
-    }
-}
-
-function finishGarden() {
-
-    hint.textContent = "EL JARDÍN HA FLORECIDO";
-
-    flowers.forEach((flower, index) => {
-
-        setTimeout(() => {
-            flower.classList.add("final");
-            flower.classList.add("bloom");
-            flower.textContent = ["🌸", "🌷", "🌻", "🌼", "🌺"][index % 5];
-        }, index * 45);
-
-    });
-
+const waterButton = document.getElementById("waterButton");
+const welcome = document.getElementById("welcome");
+const gallery = document.getElementById("gallery");
+waterButton.addEventListener("click", () => {
+  if (waterButton.disabled) return;
+  waterButton.disabled = true;
+  for (let i = 0; i < 16; i++) {
+    const drop = document.createElement("i");
+    drop.className = "drop";
+    drop.style.left = `${35 + Math.random() * 30}%`;
+    drop.style.top = `${42 + Math.random() * 12}%`;
+    drop.style.animationDelay = `${Math.random() * .45}s`;
+    welcome.appendChild(drop);
+    setTimeout(() => drop.remove(), 1600);
+  }
+  waterButton.innerHTML = "<span>🌸</span> Está floreciendo...";
+  setTimeout(() => {
+    welcome.classList.add("leaving");
     setTimeout(() => {
-        overlay.classList.add("show");
-    }, 1200);
-}
-
-function closeLetter() {
-    overlay.classList.remove("show");
-}
-
-// Cerrar haciendo clic fuera de la carta
-overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) {
-        closeLetter();
-    }
+      welcome.style.display = "none";
+      gallery.classList.add("visible");
+      requestAnimationFrame(() => gallery.classList.add("show"));
+      window.scrollTo(0, 0);
+    }, 850);
+  }, 950);
 });
-
-// Cerrar con Escape
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        closeLetter();
-    }
-});
-
 </script>
-
 </body>
 </html>
